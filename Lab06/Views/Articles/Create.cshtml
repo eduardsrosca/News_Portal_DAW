@@ -1,0 +1,41 @@
+﻿@model CreateArticleViewModel
+
+<h1>Adaugă articol</h1>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    <div>
+        <label asp-for="Title"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="Content"></label>
+        <textarea asp-for="Content" class="form-control"></textarea>
+        <span asp-validation-for="Content" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="CategoryId"></label>
+        <select asp-for="CategoryId" asp-items="Model.Categories" class="form-control">
+            <option value="">-- Selectați categoria --</option>
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="UserId"></label>
+        <select asp-for="UserId" asp-items="Model.Users" class="form-control">
+            <option value="">-- Selectați autorul (opțional) --</option>
+        </select>
+    </div>
+
+    <div>
+        <label class="form-label">Imagine articol (opțional)</label>
+        <input type="file" name="Upload" class="form-control" accept="image/*" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvează</button>
+</form>
+
+<a asp-action="Index">← Înapoi la listă</a>
